@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUNDO DIGITAL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#172b4d}
+header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce6f5}
+.logo{font-size:25px;font-weight:bold;color:#1769d2}
+button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+main{max-width:1100px;margin:35px auto;padding:0 18px}
+.hero{background:linear-gradient(120deg,#0752b5,#318cf0);color:white;padding:45px 30px;border-radius:18px}
+.hero h1{font-size:34px;margin:0 0 12px}
+section{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.panel{background:white;border:1px solid #e0e9f6;border-radius:14px;padding:20px}
+.card h3{color:#1769d2}
+.price{font-size:22px;font-weight:bold}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd8e8;border-radius:8px}
+footer{text-align:center;padding:30px;color:#62748c}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MUNDO DIGITAL</div>
+  <button onclick="mostrarPainel()">Painel administrativo</button>
+</header>
+<main>
+  <div class="hero">
+    <h1>Seu mundo de produtos digitais</h1>
+    <p>E-books, cursos, planilhas, templates e materiais digitais em um só lugar.</p>
+    <button onclick="document.getElementById('produtos').scrollIntoView()">Ver produtos</button>
+  </div>
+
+  <section id="produtos">
+    <h2>Produtos digitais</h2>
+    <div class="grid" id="lista">
+      <div class="card"><h3>E-books e PDFs</h3><p>Materiais digitais para aprender.</p></div>
+      <div class="card"><h3>Cursos online</h3><p>Conteúdos para estudar.</p></div>
+      <div class="card"><h3>Planilhas digitais</h3><p>Organização e produtividade.</p></div>
+      <div class="card"><h3>Templates e artes</h3><p>Modelos e materiais criativos.</p></div>
+    </div>
+  </section>
+
+  <section id="painel" class="hidden">
+    <div class="panel">
+      <h2>Painel administrativo</h2>
+      <p>Cadastro demonstrativo de produtos digitais.</p>
+      <label>Nome do produto</label>
+      <input id="nome" placeholder="Ex.: Guia de vendas digitais">
+      <label>Categoria</label>
+      <select id="categoria">
+        <option>E-book / PDF</option>
+        <option>Curso online</option>
+        <option>Planilha digital</option>
+        <option>Template / Arte digital</option>
+      </select>
+      <label>Preço em reais</label>
+      <input id="preco" type="number" min="0" step="0.01" placeholder="29.90">
+      <button onclick="cadastrar()">Cadastrar produto</button>
+      <p id="aviso"></p>
+    </div>
+  </section>
+</main>
+<footer>MUNDO DIGITAL © 2026</footer>
+<script>
+function mostrarPainel(){
+ document.getElementById('painel').classList.toggle('hidden');
+}
+function cadastrar(){
+ const nome=document.getElementById('nome').value.trim();
+ const categoria=document.getElementById('categoria').value;
+ const preco=Number(document.getElementById('preco').value);
+ if(!nome||preco<=0){
+  document.getElementById('aviso').textContent='Preencha o nome e um preço válido.';
+  return;
+ }
+ const card=document.createElement('div');
+ card.className='card';
+ const titulo=document.createElement('h3');
+ titulo.textContent=nome;
+ const tipo=document.createElement('p');
+ tipo.textContent=categoria;
+ const valor=document.createElement('p');
+ valor.className='price';
+ valor.textContent=preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ card.append(titulo,tipo,valor);
+ document.getElementById('lista').appendChild(card);
+ document.getElementById('aviso').textContent='Produto adicionado nesta demonstração.';
+ document.getElementById('nome').value='';
+ document.getElementById('preco').value='';
+}
+</script>
+</body>
+</html>
