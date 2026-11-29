@@ -11,6 +11,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#172b4d}
 header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce6f5}
 .logo{font-size:25px;font-weight:bold;color:#1769d2}
 button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
 main{max-width:1100px;margin:35px auto;padding:0 18px}
 .hero{background:linear-gradient(120deg,#0752b5,#318cf0);color:white;padding:45px 30px;border-radius:18px}
 .hero h1{font-size:34px;margin:0 0 12px}
@@ -22,6 +23,7 @@ section{margin-top:30px}
 input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd8e8;border-radius:8px}
 footer{text-align:center;padding:30px;color:#62748c}
 .hidden{display:none}
+#aviso{white-space:pre-wrap}
 </style>
 </head>
 <body>
@@ -29,6 +31,7 @@ footer{text-align:center;padding:30px;color:#62748c}
   <div class="logo">MUNDO DIGITAL</div>
   <button onclick="mostrarPainel()">Painel administrativo</button>
 </header>
+
 <main>
   <div class="hero">
     <h1>Seu mundo de produtos digitais</h1>
@@ -38,20 +41,27 @@ footer{text-align:center;padding:30px;color:#62748c}
 
   <section id="produtos">
     <h2>Produtos digitais</h2>
-    <div class="grid" id="lista">
+    <div class="grid">
       <div class="card"><h3>E-books e PDFs</h3><p>Materiais digitais para aprender.</p></div>
       <div class="card"><h3>Cursos online</h3><p>Conteúdos para estudar.</p></div>
       <div class="card"><h3>Planilhas digitais</h3><p>Organização e produtividade.</p></div>
       <div class="card"><h3>Templates e artes</h3><p>Modelos e materiais criativos.</p></div>
+    </div>
+
+    <h2>Produtos disponíveis</h2>
+    <div class="grid" id="listaProdutos">
+      <p>Carregando produtos...</p>
     </div>
   </section>
 
   <section id="painel" class="hidden">
     <div class="panel">
       <h2>Painel administrativo</h2>
-      <p>Cadastro demonstrativo de produtos digitais.</p>
+      <p>Cadastro de produtos digitais.</p>
+
       <label>Nome do produto</label>
       <input id="nome" placeholder="Ex.: Guia de vendas digitais">
+
       <label>Categoria</label>
       <select id="categoria">
         <option>E-book / PDF</option>
@@ -59,41 +69,108 @@ footer{text-align:center;padding:30px;color:#62748c}
         <option>Planilha digital</option>
         <option>Template / Arte digital</option>
       </select>
+
       <label>Preço em reais</label>
-      <input id="preco" type="number" min="0" step="0.01" placeholder="29.90">
-      <button onclick="cadastrar()">Cadastrar produto</button>
+      <input id="preco" type="number" min="0.01" step="0.01" placeholder="29.90">
+
+      <button id="botaoCadastrar" onclick="cadastrar()">Cadastrar produto</button>
       <p id="aviso"></p>
     </div>
   </section>
 </main>
+
 <footer>MUNDO DIGITAL © 2026</footer>
+
 <script>
 function mostrarPainel(){
- document.getElementById('painel').classList.toggle('hidden');
+  document.getElementById('painel').classList.toggle('hidden');
 }
-function cadastrar(){
- const nome=document.getElementById('nome').value.trim();
- const categoria=document.getElementById('categoria').value;
- const preco=Number(document.getElementById('preco').value);
- if(!nome||preco<=0){
-  document.getElementById('aviso').textContent='Preencha o nome e um preço válido.';
-  return;
- }
- const card=document.createElement('div');
- card.className='card';
- const titulo=document.createElement('h3');
- titulo.textContent=nome;
- const tipo=document.createElement('p');
- tipo.textContent=categoria;
- const valor=document.createElement('p');
- valor.className='price';
- valor.textContent=preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
- card.append(titulo,tipo,valor);
- document.getElementById('lista').appendChild(card);
- document.getElementById('aviso').textContent='Produto adicionado nesta demonstração.';
- document.getElementById('nome').value='';
- document.getElementById('preco').value='';
+
+async function carregarProdutos(){
+  const lista = document.getElementById('listaProdutos');
+
+  try{
+    const resposta = await fetch('/api/produtos');
+
+    if(!resposta.ok){
+      throw new Error('Não foi possível buscar os produtos.');
+    }
+
+    const produtos = await resposta.json();
+    lista.replaceChildren();
+
+    if(produtos.length === 0){
+      lista.textContent = 'Nenhum produto cadastrado ainda.';
+      return;
+    }
+
+    produtos.forEach(produto => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const titulo = document.createElement('h3');
+      titulo.textContent = produto.nome;
+
+      const categoria = document.createElement('p');
+      categoria.textContent = produto.categoria;
+
+      const preco = document.createElement('p');
+      preco.className = 'price';
+      preco.textContent = Number(produto.preco).toLocaleString(
+        'pt-BR',
+        {style:'currency',currency:'BRL'}
+      );
+
+      card.append(titulo,categoria,preco);
+      lista.appendChild(card);
+    });
+  }catch(erro){
+    lista.textContent = 'Erro ao carregar produtos. Tente atualizar a página.';
+    console.error(erro);
+  }
 }
+
+async function cadastrar(){
+  const nome = document.getElementById('nome').value.trim();
+  const categoria = document.getElementById('categoria').value;
+  const preco = Number(document.getElementById('preco').value);
+  const aviso = document.getElementById('aviso');
+  const botao = document.getElementById('botaoCadastrar');
+
+  if(!nome || !Number.isFinite(preco) || preco <= 0){
+    aviso.textContent = 'Preencha o nome e um preço válido.';
+    return;
+  }
+
+  botao.disabled = true;
+  aviso.textContent = 'Salvando produto...';
+
+  try{
+    const resposta = await fetch('/api/produtos',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({nome,categoria,preco})
+    });
+
+    const resultado = await resposta.json();
+
+    if(!resposta.ok){
+      throw new Error(resultado.erro || 'Não foi possível cadastrar.');
+    }
+
+    aviso.textContent = 'Produto salvo no banco com sucesso!';
+    document.getElementById('nome').value = '';
+    document.getElementById('preco').value = '';
+
+    await carregarProdutos();
+  }catch(erro){
+    aviso.textContent = erro.message;
+  }finally{
+    botao.disabled = false;
+  }
+}
+
+carregarProdutos();
 </script>
 </body>
 </html>
