@@ -1,26 +1,53 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1769d2"><title>MUNDO DIGITAL | Loja Oficial</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f5f8ff;color:#172b4d}header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1eaf6;position:sticky;top:0;z-index:5}.logo{font-size:23px;font-weight:900;color:#1769d2}.globo{font-size:30px}button{background:#1769d2;color:#fff;border:0;padding:12px 18px;border-radius:9px;cursor:pointer;font-weight:bold}button:hover{background:#084a9c}button:disabled{opacity:.6}main{max-width:1150px;margin:30px auto;padding:0 18px}.hero{background:linear-gradient(120deg,#0752b5,#318cf0);color:#fff;padding:55px 35px;border-radius:22px}.hero h1{font-size:38px;margin:0 0 12px}.hero p{line-height:1.6;max-width:620px}.hero button{background:#fff;color:#1769d2}.section{margin-top:40px}.section h2{font-size:25px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.card,.panel{background:#fff;border:1px solid #e1eaf6;border-radius:15px;padding:20px}.cat{text-align:center}.cat b{font-size:36px}.cover{width:100%;height:155px;object-fit:cover;border-radius:10px;background:#edf4ff}.placeholder{height:155px;display:grid;place-items:center;background:#edf4ff;border-radius:10px;font-size:52px}.card h3{color:#1769d2}.muted{color:#64748b;line-height:1.5}.price{font-size:23px;font-weight:bold;color:#1769d2}.buy{width:100%;margin-top:10px}.hidden{display:none!important}label{display:block;font-weight:bold;font-size:14px;margin-top:12px}input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #cbd8e8;border-radius:8px;font:inherit}textarea{min-height:75px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.admin-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #e5edf7;padding:12px 0}.msg{white-space:pre-wrap;color:#a33}.success{color:#087443}footer{text-align:center;background:white;margin-top:55px;padding:28px;color:#64748b}@media(max-width:600px){header{padding:13px}.logo{font-size:17px}.hero{padding:35px 22px}.hero h1{font-size:29px}}
-</style></head><body>
-<header><div class="logo"><span class="globo">🌐</span> MUNDO DIGITAL</div><button onclick="abrirPainel()">Painel administrativo</button></header>
-<main><div class="hero"><h1>Seu mundo de produtos digitais!</h1><p>Descubra e-books, cursos, planilhas, templates e materiais digitais para transformar suas ideias.</p><button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Conhecer produtos</button></div>
-<section class="section"><h2>Explore nossas categorias</h2><div class="grid"><div class="card cat"><b>📚</b><h3>E-books e PDFs</h3><p class="muted">Materiais digitais para aprender.</p></div><div class="card cat"><b>🎓</b><h3>Cursos online</h3><p class="muted">Conhecimento para seu desenvolvimento.</p></div><div class="card cat"><b>📊</b><h3>Planilhas digitais</h3><p class="muted">Organização e produtividade.</p></div><div class="card cat"><b>🎨</b><h3>Templates e artes</h3><p class="muted">Modelos e materiais criativos.</p></div></div></section>
-<section class="section" id="produtos"><h2>Produtos disponíveis <small id="qtd" class="muted"></small></h2><div class="grid" id="lista"></div></section>
-<section class="section hidden" id="painel"><div class="panel"><h2>Painel administrativo</h2><div id="login"><p class="muted">Entre com a senha de administrador configurada no Render.</p><label>Senha administrativa</label><input id="senha" type="password" autocomplete="current-password"><button onclick="entrar()">Entrar</button></div>
-<div id="admin" class="hidden"><h3 id="formTitulo">Cadastrar produto</h3><input id="pid" type="hidden"><label>Nome do produto</label><input id="nome" maxlength="200" placeholder="Nome do produto"><label>Categoria</label><select id="categoria"><option>E-book / PDF</option><option>Curso online</option><option>Planilha digital</option><option>Template / Arte digital</option></select><label>Preço em reais</label><input id="preco" type="number" min="0.01" step="0.01" placeholder="29.90"><label>Descrição</label><textarea id="descricao" placeholder="Explique o que o cliente vai receber"></textarea><label>Link da capa (imagem https)</label><input id="capa" type="url" placeholder="https://..."><label>Link do arquivo digital (https)</label><input id="arquivo" type="url" placeholder="Link privado do arquivo para entrega após aprovação"><div class="row"><button onclick="salvarProduto()">Salvar produto</button><button style="background:#64748b" onclick="limparForm()">Limpar</button><button style="background:#64748b" onclick="sair()">Sair</button></div><p id="aviso" class="msg"></p><h3>Produtos cadastrados</h3><div id="adminLista"></div></div></div></section>
-</main><footer><div class="logo">🌐 MUNDO DIGITAL</div><p>Sua loja de produtos digitais.</p><p>© 2026 MUNDO DIGITAL</p></footer>
-<script>
-const $=id=>document.getElementById(id);let produtos=[];
-function abrirPainel(){$('painel').classList.remove('hidden');$('painel').scrollIntoView({behavior:'smooth'});}
-async function carregar(){try{const r=await fetch('/api/produtos');if(!r.ok)throw Error();produtos=await r.json();$('qtd').textContent=`(${produtos.length} produtos)`;$('lista').replaceChildren();if(!produtos.length){$('lista').textContent='Em breve teremos novidades por aqui!';return;}produtos.forEach(p=>{const c=document.createElement('article');c.className='card';if(p.capa_url){const img=document.createElement('img');img.className='cover';img.src=p.capa_url;img.alt=p.nome;img.loading='lazy';c.append(img)}else{const ph=document.createElement('div');ph.className='placeholder';ph.textContent=icone(p.categoria);c.append(ph)}const h=document.createElement('h3');h.textContent=p.nome;const cat=document.createElement('p');cat.className='muted';cat.textContent=p.categoria;const d=document.createElement('p');d.className='muted';d.textContent=p.descricao||'';const price=document.createElement('p');price.className='price';price.textContent=Number(p.preco).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const b=document.createElement('button');b.className='buy';b.textContent='Comprar agora';b.onclick=()=>comprar(p.id,b);c.append(h,cat,d,price,b);$('lista').append(c)});if(!$('admin').classList.contains('hidden'))renderAdmin();}catch(e){$('lista').textContent='Não foi possível carregar os produtos. Atualize a página.'}}
-function icone(c){return {'E-book / PDF':'📚','Curso online':'🎓','Planilha digital':'📊','Template / Arte digital':'🎨'}[c]||'💻'}
-async function entrar(){const b=$('senha').value;const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({senha:b})});const d=await r.json();if(!r.ok){alert(d.erro||'Não foi possível entrar');return}$('login').classList.add('hidden');$('admin').classList.remove('hidden');$('senha').value='';renderAdmin()}
-async function sair(){await fetch('/api/admin/logout',{method:'POST'});$('admin').classList.add('hidden');$('login').classList.remove('hidden')}
-function limparForm(){$('pid').value='';$('nome').value='';$('preco').value='';$('descricao').value='';$('capa').value='';$('arquivo').value='';$('formTitulo').textContent='Cadastrar produto';}
-async function salvarProduto(){const data={nome:$('nome').value.trim(),categoria:$('categoria').value,preco:Number($('preco').value),descricao:$('descricao').value,capa_url:$('capa').value.trim(),arquivo_url:$('arquivo').value.trim()};const id=$('pid').value;const r=await fetch(id?`/api/produtos/${id}`:'/api/produtos',{method:id?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const d=await r.json();if(!r.ok){$('aviso').textContent=d.erro||'Erro ao salvar';return}$('aviso').textContent='Produto salvo com sucesso!';$('aviso').className='success';limparForm();await carregar();}
-function renderAdmin(){$('adminLista').replaceChildren();produtos.forEach(p=>{const line=document.createElement('div');line.className='admin-item';const t=document.createElement('span');t.textContent=`${p.nome} — ${Number(p.preco).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}`;const edit=document.createElement('button');edit.textContent='Editar';edit.onclick=()=>{ $('pid').value=p.id;$('nome').value=p.nome;$('categoria').value=p.categoria;$('preco').value=p.preco;$('descricao').value=p.descricao||'';$('capa').value=p.capa_url||'';$('arquivo').value=p.arquivo_url||'';$('formTitulo').textContent='Editar produto';window.scrollTo({top:$('painel').offsetTop,behavior:'smooth'});};const del=document.createElement('button');del.textContent='Excluir';del.style.background='#b42318';del.onclick=async()=>{if(!confirm(`Excluir ${p.nome}?`))return;const r=await fetch(`/api/produtos/${p.id}`,{method:'DELETE'});if(r.ok)carregar();else alert('Não foi possível excluir. Entre novamente.');};line.append(t,edit,del);$('adminLista').append(line)})}
-async function comprar(id,btn){btn.disabled=true;btn.textContent='Preparando pagamento...';try{const r=await fetch(`/api/checkout/${id}`,{method:'POST'});const d=await r.json();if(!r.ok)throw Error(d.erro||'Erro ao iniciar compra');location.href=d.url;}catch(e){alert(e.message);btn.disabled=false;btn.textContent='Comprar agora'}}
-const params=new URLSearchParams(location.search);if(params.get('compra')==='retorno'){const ref=params.get('ref');const info=document.createElement('div');info.className='panel';info.textContent='Recebemos o retorno do pagamento. A confirmação pode levar alguns instantes. Atualize esta página em breve para conferir a entrega.';$('produtos').prepend(info);if(ref){let tent=0;const timer=setInterval(async()=>{tent++;try{const r=await fetch('/api/pedido/'+encodeURIComponent(ref));const d=await r.json();if(d.status==='approved'){clearInterval(timer);info.textContent=d.arquivo_url?'Pagamento aprovado! Acesse seu produto: '+d.arquivo_url:'Pagamento aprovado! Entre em contato com a loja para receber o arquivo.';}else if(tent>=12){clearInterval(timer);info.textContent='Pagamento ainda em processamento. Assim que for confirmado, a entrega será liberada.'}}catch(e){}},5000)}}else if(params.get('compra')==='falhou'||params.get('compra')==='pendente'){const info=document.createElement('div');info.className='panel';info.textContent=params.get('compra')==='falhou'?'O pagamento não foi concluído. Você pode tentar novamente.':'Seu pagamento está pendente de confirmação.';$('produtos').prepend(info)}
-carregar();
-</script></body></html>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fc;color:#172b4d}
+header{background:#fff;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5eaf3;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #102a4a0a}
+.logo{font-size:23px;font-weight:900;color:#1258b5;letter-spacing:-.5px}
+.globo{font-size:30px}
+button{background:#1264c7;color:white;border:0;padding:13px 20px;border-radius:10px;cursor:pointer;font-weight:bold;transition:.2s}
+button:hover{background:#08468f;transform:translateY(-2px)}
+button:disabled{opacity:.6}
+main{max-width:1200px;margin:35px auto;padding:0 22px}
+.hero{background:linear-gradient(120deg,#071d42,#1258b5 65%,#2689e8);color:white;padding:75px 55px;border-radius:25px;box-shadow:0 18px 45px #1258b533;position:relative;overflow:hidden}
+.hero:after{content:"🌐";position:absolute;right:7%;top:15%;font-size:125px;opacity:.13}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;max-width:650px;margin:0 0 18px;font-weight:900}
+.hero p{line-height:1.8;max-width:600px;font-size:17px;color:#e5efff}
+.hero button{background:#fff;color:#1258b5;margin-top:12px;padding:15px 25px}
+.section{margin-top:55px}
+.section h2{font-size:28px;color:#102c54;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card,.panel{background:#fff;border:1px solid #e6edf7;border-radius:18px;padding:22px;box-shadow:0 8px 25px #19365b0a;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #19365b18}
+.cat{text-align:center;padding:30px 20px}
+.cat b{font-size:43px}
+.cat h3{color:#1258b5}
+.cover{width:100%;height:190px;object-fit:cover;border-radius:13px;background:#edf4ff}
+.placeholder{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf2ff,#dceaff);border-radius:13px;font-size:65px}
+.card h3{color:#1258b5;font-size:19px}
+.muted{color:#718096;line-height:1.6}
+.price{font-size:26px;font-weight:900;color:#087443}
+.buy{width:100%;margin-top:10px;padding:14px}
+.hidden{display:none!important}
+label{display:block;font-weight:bold;font-size:14px;margin-top:14px}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #d4deeb;border-radius:9px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid #9bc8ff;border-color:#1264c7}
+textarea{min-height:85px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1}
+.admin-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #e5edf7;padding:15px 0;flex-wrap:wrap}
+.msg{white-space:pre-wrap;color:#a33}
+.success{color:#087443}
+footer{background:#071d42;margin-top:75px;padding:40px 20px;text-align:center;color:#d6e4fa}
+footer .logo{color:white}
+footer p{color:#c0d2ec}
+@media(max-width:600px){
+header{padding:13px}
+.logo{font-size:16px}
+header button{padding:10px;font-size:12px}
+.hero{padding:42px 24px}
+.hero h1{font-size:32px}
+.hero:after{font-size:75px;right:5%;top:8%}
+.section h2{font-size:23px}
+}
+</style>
