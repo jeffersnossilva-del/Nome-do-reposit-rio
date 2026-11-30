@@ -4,65 +4,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MUNDO DIGITAL</title>
+<meta name="theme-color" content="#1769d2">
+<title>MUNDO DIGITAL | Loja Oficial</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7ff;color:#172b4d}
-header{background:#fff;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce6f5}
-.logo{font-size:25px;font-weight:bold;color:#1769d2}
-button{background:#1769d2;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}
-main{max-width:1100px;margin:35px auto;padding:0 18px}
-.hero{background:linear-gradient(120deg,#0752b5,#318cf0);color:white;padding:45px 30px;border-radius:18px}
-.hero h1{font-size:34px;margin:0 0 12px}
-section{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card,.panel{background:white;border:1px solid #e0e9f6;border-radius:14px;padding:20px}
-.card h3{color:#1769d2}
-.price{font-size:22px;font-weight:bold}
-input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #cbd8e8;border-radius:8px}
-footer{text-align:center;padding:30px;color:#62748c}
-.hidden{display:none}
-#aviso{white-space:pre-wrap}
+
+:root{
+  --azul:#1769d2;
+  --azul-escuro:#084a9c;
+  --fundo:#f5f8ff;
+  --texto:#172b4d;
+  --borda:#e1eaf6;
+}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--fundo);
+  color:var(--texto);
+}
+
+header{
+  background:#fff;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--borda);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:900;
+  color:var(--azul);
+  letter-spacing:-1px;
+}
+
+.globo{
+  font-size:30px;
+}
+
+button{
+  background:var(--azul);
+  color:white;
+  border:0;
+  padding:12px 19px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover{
+  background:var(--azul-escuro);
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:wait;
+}
+
+main{
+  max-width:1150px;
+  margin:30px auto;
+  padding:0 18px;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#0752b5,#318cf0);
+  color:white;
+  padding:65px 40px;
+  border-radius:22px;
+  box-shadow:0 12px 35px #1769d225;
+}
+
+.hero:after{
+  content:"🌐";
+  position:absolute;
+  right:8%;
+  top:15px;
+  font-size:150px;
+  opacity:.13;
+}
+
+.hero h1{
+  font-size:40px;
+  max-width:600px;
+  margin:0 0 15px;
+  position:relative;
+  z-index:1;
+}
+
+.hero p{
+  font-size:17px;
+  max-width:520px;
+  line-height:1.7;
+  position:relative;
+  z-index:1;
+}
+
+.hero button{
+  background:white;
+  color:var(--azul);
+  margin-top:12px;
+  position:relative;
+  z-index:1;
+}
+
+section{
+  margin-top:42px;
+}
+
+.section-title{
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:19px;
+}
+
+.card,.panel{
+  background:white;
+  border:1px solid var(--borda);
+  border-radius:15px;
+  padding:21px;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px #1769d215;
+}
+
+.category-card{
+  text-align:center;
+  padding:25px 15px;
+}
+
+.category-icon{
+  font-size:37px;
+  margin-bottom:12px;
+}
+
+.card h3{
+  color:var(--azul);
+  margin:8px 0;
+}
+
+.card p{
+  color:#64748b;
+  line-height:1.5;
+}
+
+.price{
+  font-size:23px;
+  font-weight:900;
+  color:var(--azul);
+  margin-top:17px;
+}
+
+.produtos-topo{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+#quantidade{
+  color:#64748b;
+  font-size:14px;
+}
+
+input,select{
+  width:100%;
+  padding:13px;
+  margin:7px 0 15px;
+  border:1px solid #cbd8e8;
+  border-radius:9px;
+  font-size:15px;
+  background:white;
+}
+
+label{
+  font-weight:bold;
+  font-size:14px;
+}
+
+.painel-botoes{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+#aviso{
+  white-space:pre-wrap;
+  line-height:1.5;
+}
+
+footer{
+  background:#fff;
+  border-top:1px solid var(--borda);
+  text-align:center;
+  padding:30px 15px;
+  margin-top:60px;
+  color:#64748b;
+}
+
+.hidden{
+  display:none;
+}
+
+.vazio{
+  background:white;
+  border:1px dashed #b8cce8;
+  border-radius:14px;
+  padding:30px;
+  text-align:center;
+  color:#64748b;
+}
+
+@media(max-width:600px){
+  header{
+    padding:15px;
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  header button{
+    padding:10px;
+    font-size:12px;
+  }
+
+  .hero{
+    padding:40px 23px;
+  }
+
+  .hero h1{
+    font-size:30px;
+  }
+
+  .hero:after{
+    font-size:90px;
+    right:2%;
+    top:5px;
+  }
+
+  main{
+    margin:20px auto;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="logo">MUNDO DIGITAL</div>
-  <button onclick="mostrarPainel()">Painel administrativo</button>
+  <div class="logo">
+    <span class="globo">🌐</span>
+    <span>MUNDO DIGITAL</span>
+  </div>
+
+  <button onclick="mostrarPainel()">
+    Painel administrativo
+  </button>
 </header>
 
 <main>
+
   <div class="hero">
-    <h1>Seu mundo de produtos digitais</h1>
-    <p>E-books, cursos, planilhas, templates e materiais digitais em um só lugar.</p>
-    <button onclick="document.getElementById('produtos').scrollIntoView()">Ver produtos</button>
+    <h1>Seu mundo de produtos digitais!</h1>
+
+    <p>
+      Descubra e-books, cursos, planilhas, templates
+      e materiais digitais para transformar suas ideias.
+    </p>
+
+    <button onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">
+      Conhecer produtos
+    </button>
   </div>
 
-  <section id="produtos">
-    <h2>Produtos digitais</h2>
-    <div class="grid">
-      <div class="card"><h3>E-books e PDFs</h3><p>Materiais digitais para aprender.</p></div>
-      <div class="card"><h3>Cursos online</h3><p>Conteúdos para estudar.</p></div>
-      <div class="card"><h3>Planilhas digitais</h3><p>Organização e produtividade.</p></div>
-      <div class="card"><h3>Templates e artes</h3><p>Modelos e materiais criativos.</p></div>
-    </div>
+  <section>
+    <h2 class="section-title">Explore nossas categorias</h2>
 
-    <h2>Produtos disponíveis</h2>
-    <div class="grid" id="listaProdutos">
-      <p>Carregando produtos...</p>
+    <div class="grid">
+
+      <div class="card category-card">
+        <div class="category-icon">📚</div>
+        <h3>E-books e PDFs</h3>
+        <p>Materiais digitais para aprender.</p>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">🎓</div>
+        <h3>Cursos online</h3>
+        <p>Conhecimento para seu desenvolvimento.</p>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">📊</div>
+        <h3>Planilhas digitais</h3>
+        <p>Organização e produtividade.</p>
+      </div>
+
+      <div class="card category-card">
+        <div class="category-icon">🎨</div>
+        <h3>Templates e artes</h3>
+        <p>Modelos e materiais criativos.</p>
+      </div>
+
     </div>
   </section>
 
+  <section id="produtos">
+
+    <div class="produtos-topo">
+      <h2 class="section-title">Produtos disponíveis</h2>
+      <span id="quantidade">Carregando...</span>
+    </div>
+
+    <div class="grid" id="listaProdutos">
+      <p>Carregando produtos...</p>
+    </div>
+
+  </section>
+
   <section id="painel" class="hidden">
+
     <div class="panel">
+
       <h2>Painel administrativo</h2>
-      <p>Cadastro de produtos digitais.</p>
 
-      <label>Nome do produto</label>
-      <input id="nome" placeholder="Ex.: Guia de vendas digitais">
+      <p>Cadastre seus produtos digitais na loja.</p>
 
-      <label>Categoria</label>
+      <label for="nome">Nome do produto</label>
+
+      <input
+        id="nome"
+        placeholder="Ex.: Guia de vendas digitais"
+      >
+
+      <label for="categoria">Categoria</label>
+
       <select id="categoria">
         <option>E-book / PDF</option>
         <option>Curso online</option>
@@ -70,26 +368,69 @@ footer{text-align:center;padding:30px;color:#62748c}
         <option>Template / Arte digital</option>
       </select>
 
-      <label>Preço em reais</label>
-      <input id="preco" type="number" min="0.01" step="0.01" placeholder="29.90">
+      <label for="preco">Preço em reais</label>
 
-      <button id="botaoCadastrar" onclick="cadastrar()">Cadastrar produto</button>
-      <p id="aviso"></p>
+      <input
+        id="preco"
+        type="number"
+        min="0.01"
+        step="0.01"
+        placeholder="29.90"
+      >
+
+      <div class="painel-botoes">
+        <button
+          id="botaoCadastrar"
+          onclick="cadastrar()"
+        >
+          Cadastrar produto
+        </button>
+
+        <button
+          onclick="mostrarPainel()"
+          style="background:#64748b"
+        >
+          Fechar painel
+        </button>
+      </div>
+
+      <p id="aviso" aria-live="polite"></p>
+
     </div>
+
   </section>
+
 </main>
 
-<footer>MUNDO DIGITAL © 2026</footer>
+<footer>
+  <div class="logo" style="justify-content:center">
+    🌐 MUNDO DIGITAL
+  </div>
+
+  <p>Sua loja de produtos digitais.</p>
+
+  <p>MUNDO DIGITAL © 2026 - Todos os direitos reservados.</p>
+</footer>
 
 <script>
+
 function mostrarPainel(){
   document.getElementById('painel').classList.toggle('hidden');
+
+  if(!document.getElementById('painel').classList.contains('hidden')){
+    document.getElementById('painel').scrollIntoView({
+      behavior:'smooth'
+    });
+  }
 }
 
 async function carregarProdutos(){
+
   const lista = document.getElementById('listaProdutos');
+  const quantidade = document.getElementById('quantidade');
 
   try{
+
     const resposta = await fetch('/api/produtos');
 
     if(!resposta.ok){
@@ -97,16 +438,39 @@ async function carregarProdutos(){
     }
 
     const produtos = await resposta.json();
+
     lista.replaceChildren();
 
-    if(produtos.length === 0){
-      lista.textContent = 'Nenhum produto cadastrado ainda.';
+    quantidade.textContent =
+      produtos.length + (produtos.length === 1 ? ' produto' : ' produtos');
+
+    if(!Array.isArray(produtos) || produtos.length === 0){
+
+      const vazio = document.createElement('div');
+      vazio.className = 'vazio';
+      vazio.textContent = 'Em breve teremos novidades por aqui!';
+
+      lista.appendChild(vazio);
       return;
     }
 
     produtos.forEach(produto => {
+
       const card = document.createElement('div');
       card.className = 'card';
+
+      const icones = {
+        'E-book / PDF':'📚',
+        'Curso online':'🎓',
+        'Planilha digital':'📊',
+        'Template / Arte digital':'🎨'
+      };
+
+      const capa = document.createElement('div');
+      capa.style.cssText =
+        'background:#edf4ff;border-radius:12px;padding:28px;text-align:center;font-size:48px';
+
+      capa.textContent = icones[produto.categoria] || '💻';
 
       const titulo = document.createElement('h3');
       titulo.textContent = produto.nome;
@@ -116,61 +480,106 @@ async function carregarProdutos(){
 
       const preco = document.createElement('p');
       preco.className = 'price';
+
       preco.textContent = Number(produto.preco).toLocaleString(
         'pt-BR',
         {style:'currency',currency:'BRL'}
       );
 
-      card.append(titulo,categoria,preco);
+      card.append(capa,titulo,categoria,preco);
+
       lista.appendChild(card);
+
     });
+
   }catch(erro){
-    lista.textContent = 'Erro ao carregar produtos. Tente atualizar a página.';
+
+    quantidade.textContent = '';
+
+    lista.textContent =
+      'Não foi possível carregar os produtos. Atualize a página.';
+
     console.error(erro);
+
   }
 }
 
 async function cadastrar(){
+
   const nome = document.getElementById('nome').value.trim();
+
   const categoria = document.getElementById('categoria').value;
+
   const preco = Number(document.getElementById('preco').value);
+
   const aviso = document.getElementById('aviso');
+
   const botao = document.getElementById('botaoCadastrar');
 
   if(!nome || !Number.isFinite(preco) || preco <= 0){
-    aviso.textContent = 'Preencha o nome e um preço válido.';
+
+    aviso.textContent =
+      'Preencha o nome e um preço válido.';
+
     return;
   }
 
   botao.disabled = true;
+
   aviso.textContent = 'Salvando produto...';
 
   try{
+
     const resposta = await fetch('/api/produtos',{
+
       method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({nome,categoria,preco})
+
+      headers:{
+        'Content-Type':'application/json'
+      },
+
+      body:JSON.stringify({
+        nome,
+        categoria,
+        preco
+      })
+
     });
 
     const resultado = await resposta.json();
 
     if(!resposta.ok){
-      throw new Error(resultado.erro || 'Não foi possível cadastrar.');
+
+      throw new Error(
+        resultado.erro || 'Não foi possível cadastrar.'
+      );
+
     }
 
-    aviso.textContent = 'Produto salvo no banco com sucesso!';
+    aviso.textContent =
+      'Produto cadastrado com sucesso!';
+
     document.getElementById('nome').value = '';
+
     document.getElementById('preco').value = '';
 
     await carregarProdutos();
+
   }catch(erro){
+
     aviso.textContent = erro.message;
+
   }finally{
+
     botao.disabled = false;
+
   }
+
 }
 
 carregarProdutos();
+
 </script>
+
 </body>
 </html>
