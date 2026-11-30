@@ -42,10 +42,13 @@ app.get("/api/produtos", async (req, res) => {
     const resultado = await pool.query(
       "SELECT * FROM produtos ORDER BY id DESC"
     );
+
     res.json(resultado.rows);
   } catch (erro) {
-    console.error(erro);
-    res.status(500).json({ erro: "Erro ao buscar produtos." });
+    console.error("Erro ao buscar produtos:", erro);
+    res.status(500).json({
+      erro: "Erro ao buscar produtos."
+    });
   }
 });
 
@@ -53,19 +56,32 @@ app.post("/api/produtos", async (req, res) => {
   try {
     const { nome, categoria, preco } = req.body;
 
-    if (!nome || !categoria || !Number.isFinite(Number(preco)) || Number(preco) <= 0) {
-      return res.status(400).json({ erro: "Dados inválidos." });
+    if (
+      typeof nome !== "string" ||
+      !nome.trim() ||
+      typeof categoria !== "string" ||
+      !categoria.trim() ||
+      !Number.isFinite(Number(preco)) ||
+      Number(preco) <= 0
+    ) {
+      return res.status(400).json({
+        erro: "Preencha os dados corretamente."
+      });
     }
 
     const resultado = await pool.query(
-      "INSERT INTO produtos (nome, categoria, preco) VALUES ($1, $2, $3) RETURNING *",
-      [nome.trim(), categoria, Number(preco)]
+      `INSERT INTO produtos (nome, categoria, preco)
+       VALUES ($1, $2, $3)
+       RETURNING *`,
+      [nome.trim(), categoria.trim(), Number(preco)]
     );
 
     res.status(201).json(resultado.rows[0]);
   } catch (erro) {
-    console.error(erro);
-    res.status(500).json({ erro: "Erro ao cadastrar produto." });
+    console.error("Erro ao cadastrar produto:", erro);
+    res.status(500).json({
+      erro: "Erro ao cadastrar produto."
+    });
   }
 });
 
